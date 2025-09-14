@@ -1,0 +1,230 @@
+/* Custom styles for Recipe Finder App */
+.App {
+  min-height: 100vh;
+  background-color: #f8f9fa;
+}
+
+/* Navbar custom styles */
+.navbar-brand {
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+/* Card hover effects */
+.card {
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Recipe card image overlay */
+.recipe-card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card:hover .recipe-card-overlay {
+  opacity: 1;
+}
+
+/* Hero section gradient */
+.hero-gradient {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* Wine pairing custom color */
+.wine-color {
+  color: #722f37;
+}
+
+.wine-bg {
+  background-color: #722f37;
+}
+
+/* Custom badge styles */
+.badge {
+  font-size: 0.75rem;
+}
+
+/* Loading spinner custom color */
+.spinner-wine {
+  color: #722f37;
+}
+
+/* Search filter sidebar */
+.filter-sidebar {
+  background-color: #fff;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+/* Nutrition chart styles */
+.nutrition-item {
+  background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  text-align: center;
+}
+
+/* Meal plan card styles */
+.meal-card {
+  border: none;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+/* Recipe instruction steps */
+.instruction-step {
+  border-left: 4px solid #0d6efd;
+  background: linear-gradient(45deg, #f8f9fa, #ffffff);
+}
+
+/* Footer styles */
+.app-footer {
+  background-color: #343a40;
+  color: #ffffff;
+  padding: 2rem 0;
+  margin-top: auto;
+}
+
+/* Responsive breakpoints */
+@media (max-width: 768px) {
+  .display-4 {
+    font-size: 2rem;
+  }
+  
+  .lead {
+    font-size: 1rem;
+  }
+  
+  .btn-lg {
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+  }
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus styles for accessibility */
+.btn:focus,
+.form-control:focus,
+.form-select:focus {
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Animation for loading states */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+/* Gradient text effect */
+.gradient-text {
+  background: linear-gradient(45deg, #0d6efd, #6f42c1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Custom button hover effects */
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0.5rem 1rem rgba(13, 110, 253, 0.25);
+}
+
+.btn-outline-primary:hover {
+  transform: translateY(-1px);
+}
+
+/* Recipe detail tabs */
+.nav-tabs .nav-link.active {
+  background-color: #0d6efd;
+  color: white;
+  border-color: #0d6efd;
+}
+
+/* Empty state illustrations */
+.empty-state {
+  opacity: 0.6;
+  transform: scale(0.9);
+  transition: all 0.3s ease;
+}
+
+.empty-state:hover {
+  opacity: 0.8;
+  transform: scale(0.95);
+}
+
+/* Recipe card price badge */
+.price-badge {
+  background: linear-gradient(45deg, #ffc107, #fd7e14);
+  color: #000;
+  font-weight: 600;
+}
+
+/* Nutrition facts styling */
+.nutrition-facts {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-radius: 1rem;
+  padding: 1.5rem;
+}
+
+/* Search results grid */
+.search-results {
+  min-height: 400px;
+}
+
+/* Hero section responsiveness */
+@media (max-width: 992px) {
+  .hero-section {
+    text-align: center;
+  }
+  
+  .hero-section img {
+    margin-top: 2rem;
+    max-width: 80%;
+  }
+}
