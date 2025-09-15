@@ -8,6 +8,7 @@ import MealPlanner from './pages/MealPlanner';
 import RandomRecipes from './pages/RandomRecipes';
 import IngredientSearch from './pages/IngredientSearch';
 import WinePairing from './pages/WinePairing';
+import Settings from './pages/Settings';
 import './App.css';
 
 function App() {
@@ -24,6 +25,7 @@ function App() {
             <Route path="/random" element={<RandomRecipes />} />
             <Route path="/ingredients" element={<IngredientSearch />} />
             <Route path="/wine-pairing" element={<WinePairing />} />
+            <Route path="/settings" element={<Settings />} />
           </Routes>
         </main>
       </div>

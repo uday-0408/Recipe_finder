@@ -1,5 +1,6 @@
 ﻿import React from 'react';
 import { Link } from 'react-router-dom';
+import PriceDisplay from './PriceDisplay';
 
 const RecipeCard = ({ recipe, showPrice = false, showNutrition = false }) => {
   const {
@@ -46,9 +47,12 @@ const RecipeCard = ({ recipe, showPrice = false, showNutrition = false }) => {
             </span>
           )}
           {showPrice && pricePerServing && (
-            <span className="recipe-card-badge" style={{ background: 'var(--accent-color)' }}>
-              <i className="fas fa-dollar-sign me-1"></i>
-              ${(pricePerServing / 100).toFixed(2)}/serving
+            <span className="recipe-card-badge" style={{ background: 'var(--accent-color)', color: 'var(--gray-800)' }}>
+              <PriceDisplay 
+                usdPrice={pricePerServing / 100} 
+                showContext={true}
+                size="small"
+              />
             </span>
           )}
         </div>
