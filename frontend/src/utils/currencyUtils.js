@@ -118,8 +118,8 @@ export const convertAndFormatPrice = async (usdPrice, targetCurrency = 'INR') =>
 // Get local pricing context for India
 export const getLocalPricingContext = (priceINR) => {
   // Provide context for Indian users about price ranges
-  if (priceINR <= 50) return 'Budget-friendly';
-  if (priceINR <= 150) return 'Moderate';
-  if (priceINR <= 300) return 'Premium';
+  if (priceINR <= 200) return 'Budget-friendly';
+  if (priceINR <= 500) return 'Moderate';
+  if (priceINR <= 1000) return 'Premium';
   return 'Luxury';
 };
