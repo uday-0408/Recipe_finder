@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
-import { SUPPORTED_CURRENCIES, getUserCurrency, setUserCurrency } from '../utils/currencyUtils';
+import { SUPPORTED_CURRENCIES, getUserCurrency } from '../utils/currencyUtils';
+import { useCurrency } from '../contexts/CurrencyContext';
 
 const CurrencySelector = ({ onCurrencyChange }) => {
-  const [selectedCurrency, setSelectedCurrency] = useState(getUserCurrency());
+  const { currency: selectedCurrency, changeCurrency } = useCurrency();
   const [isOpen, setIsOpen] = useState(false);
 
   const handleCurrencyChange = (currency) => {
-    setSelectedCurrency(currency);
-    setUserCurrency(currency);
+    changeCurrency(currency);
     setIsOpen(false);
     if (onCurrencyChange) {
       onCurrencyChange(currency);

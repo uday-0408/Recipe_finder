@@ -27,9 +27,14 @@ const RecipeCard = ({ recipe, showPrice = false, showNutrition = false }) => {
     <div className="recipe-card">
       <div className="position-relative">
         <img
-          src={image || 'https://via.placeholder.com/312x231?text=No+Image'}
+          src={image || `https://spoonacular.com/recipeImages/${id}-312x231.jpg` || 'https://via.placeholder.com/312x231?text=No+Image'}
           className="recipe-card-image"
           alt={title}
+          onError={(e) => {
+            if (e.target.src !== 'https://via.placeholder.com/312x231?text=No+Image') {
+              e.target.src = 'https://via.placeholder.com/312x231?text=No+Image';
+            }
+          }}
         />
         
         <div className="recipe-card-overlay">

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { convertAndFormatPrice, getUserCurrency, getLocalPricingContext } from '../utils/currencyUtils';
+import { useCurrency } from '../contexts/CurrencyContext';
 
 const PriceDisplay = ({ 
   usdPrice, 
@@ -10,7 +11,9 @@ const PriceDisplay = ({
   const [displayPrice, setDisplayPrice] = useState('Loading...');
   const [priceContext, setPriceContext] = useState('');
   const [loading, setLoading] = useState(true);
-  const [currency, setCurrency] = useState(getUserCurrency());
+  
+  // Use currency context for global currency updates
+  const { currency, refreshTrigger } = useCurrency();
 
   useEffect(() => {
     const convertPrice = async () => {
@@ -24,6 +27,8 @@ const PriceDisplay = ({
           const { convertPrice } = await import('../utils/currencyUtils');
           const inrPrice = await convertPrice(usdPrice, 'INR');
           setPriceContext(getLocalPricingContext(inrPrice));
+        } else {
+          setPriceContext('');
         }
       } catch (error) {
         console.error('Price conversion error:', error);
@@ -34,17 +39,7 @@ const PriceDisplay = ({
     };
 
     convertPrice();
-  }, [usdPrice, currency, showContext]);
-
-  // Listen for currency changes
-  useEffect(() => {
-    const handleStorageChange = () => {
-      setCurrency(getUserCurrency());
-    };
-
-    window.addEventListener('storage', handleStorageChange);
-    return () => window.removeEventListener('storage', handleStorageChange);
-  }, []);
+  }, [usdPrice, currency, showContext, refreshTrigger]);
 
   const sizeClasses = {
     small: 'fs-6',
