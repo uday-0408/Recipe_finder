@@ -237,22 +237,11 @@ const RecipeDetail = () => {
       </div>
 
       {/* Tab Navigation */}
-      <ul className="nav nav-tabs nav-fill mb-4" role="tablist" style={{
-        borderBottom: '2px solid var(--gray-200)',
-        backgroundColor: 'transparent'
-      }}>
+      <ul className="nav nav-tabs nav-fill mb-4" role="tablist">
         <li className="nav-item">
           <button
             className={`nav-link ${activeTab === 'overview' ? 'active' : ''}`}
             onClick={() => setActiveTab('overview')}
-            style={{
-              border: 'none',
-              backgroundColor: activeTab === 'overview' ? 'var(--primary-color)' : 'transparent',
-              color: activeTab === 'overview' ? 'white' : 'var(--gray-600)',
-              borderRadius: 'var(--border-radius-md) var(--border-radius-md) 0 0',
-              fontWeight: '600',
-              transition: 'all var(--transition-smooth)'
-            }}
           >
             <i className="fas fa-list me-2"></i>Ingredients
           </button>
@@ -261,14 +250,6 @@ const RecipeDetail = () => {
           <button
             className={`nav-link ${activeTab === 'instructions' ? 'active' : ''}`}
             onClick={() => setActiveTab('instructions')}
-            style={{
-              border: 'none',
-              backgroundColor: activeTab === 'instructions' ? 'var(--primary-color)' : 'transparent',
-              color: activeTab === 'instructions' ? 'white' : 'var(--gray-600)',
-              borderRadius: 'var(--border-radius-md) var(--border-radius-md) 0 0',
-              fontWeight: '600',
-              transition: 'all var(--transition-smooth)'
-            }}
           >
             <i className="fas fa-clipboard-list me-2"></i>Instructions
           </button>
@@ -277,14 +258,6 @@ const RecipeDetail = () => {
           <button
             className={`nav-link ${activeTab === 'nutrition' ? 'active' : ''}`}
             onClick={() => setActiveTab('nutrition')}
-            style={{
-              border: 'none',
-              backgroundColor: activeTab === 'nutrition' ? 'var(--primary-color)' : 'transparent',
-              color: activeTab === 'nutrition' ? 'white' : 'var(--gray-600)',
-              borderRadius: 'var(--border-radius-md) var(--border-radius-md) 0 0',
-              fontWeight: '600',
-              transition: 'all var(--transition-smooth)'
-            }}
           >
             <i className="fas fa-chart-pie me-2"></i>Nutrition
           </button>
@@ -292,34 +265,17 @@ const RecipeDetail = () => {
       </ul>
 
       {/* Tab Content */}
-      <div className="tab-content" style={{
-        backgroundColor: 'var(--gray-50)',
-        borderRadius: 'var(--border-radius-lg)',
-        padding: '2rem',
-        minHeight: '400px',
-        border: '1px solid var(--gray-200)',
-        boxShadow: 'var(--shadow-sm)'
-      }}>
+      <div className="tab-content">
         {activeTab === 'overview' && (
           <div className="row">
             <div className="col-lg-8">
-              <h4 className="mb-3" style={{ color: 'var(--primary-color)' }}>Ingredients</h4>
-              <div className="card" style={{ 
-                backgroundColor: 'white',
-                border: 'none',
-                borderRadius: 'var(--border-radius-md)',
-                boxShadow: 'var(--shadow-sm)'
-              }}>
+              <h4 className="mb-3">Ingredients</h4>
+              <div className="card">
                 <div className="card-body">
                   {recipe.extendedIngredients?.length > 0 ? (
                     <ul className="list-unstyled">
                       {recipe.extendedIngredients.map((ingredient, index) => (
-                        <li key={index} className="d-flex align-items-center mb-2" style={{
-                          padding: '0.75rem',
-                          backgroundColor: index % 2 === 0 ? 'var(--gray-50)' : 'white',
-                          borderRadius: 'var(--border-radius-sm)',
-                          transition: 'all var(--transition-fast)'
-                        }}>
+                        <li key={index} className="d-flex align-items-center mb-2">
                           <i className="fas fa-check text-success me-3"></i>
                           <span>{ingredient.original}</span>
                         </li>
@@ -332,40 +288,19 @@ const RecipeDetail = () => {
               </div>
             </div>
             <div className="col-lg-4">
-              <h5 className="mb-3" style={{ color: 'var(--primary-color)' }}>Recipe Summary</h5>
-              <div className="card" style={{ 
-                backgroundColor: 'white',
-                border: 'none',
-                borderRadius: 'var(--border-radius-md)',
-                boxShadow: 'var(--shadow-sm)'
-              }}>
-                <div className="card-body">
-                  {recipe.summary ? (
-                    <div dangerouslySetInnerHTML={{ __html: recipe.summary }} />
-                  ) : (
-                    <p className="text-muted">Summary not available.</p>
-                  )}
-                </div>
-              </div>
-
               {priceBreakdown && (
-                <div className="mt-4">
-                  <h5 className="mb-3" style={{ color: 'var(--primary-color)' }}>Cost Breakdown</h5>
-                  <div className="card" style={{ 
-                    backgroundColor: 'white',
-                    border: 'none',
-                    borderRadius: 'var(--border-radius-md)',
-                    boxShadow: 'var(--shadow-sm)'
-                  }}>
-                    <div className="card-body">
-                      <div className="d-flex justify-content-between mb-2">
-                        <span>Total Cost:</span>
-                        <span className="fw-bold">${(priceBreakdown.totalCost / 100).toFixed(2)}</span>
-                      </div>
-                      <div className="d-flex justify-content-between">
-                        <span>Per Serving:</span>
-                        <span className="fw-bold text-primary">${(priceBreakdown.totalCostPerServing / 100).toFixed(2)}</span>
-                      </div>
+                <div className="card">
+                  <div className="card-header">
+                    <h5 className="mb-0">Cost Breakdown</h5>
+                  </div>
+                  <div className="card-body">
+                    <div className="d-flex justify-content-between mb-2">
+                      <span>Total Cost:</span>
+                      <span className="fw-bold">${(priceBreakdown.totalCost / 100).toFixed(2)}</span>
+                    </div>
+                    <div className="d-flex justify-content-between">
+                      <span>Per Serving:</span>
+                      <span className="fw-bold text-primary">${(priceBreakdown.totalCostPerServing / 100).toFixed(2)}</span>
                     </div>
                   </div>
                 </div>
@@ -376,48 +311,29 @@ const RecipeDetail = () => {
 
         {activeTab === 'instructions' && (
           <div>
-            <h4 className="mb-3" style={{ color: 'var(--primary-color)' }}>Cooking Instructions</h4>
-            <div style={{
-              backgroundColor: 'white',
-              borderRadius: 'var(--border-radius-md)',
-              padding: '1.5rem',
-              boxShadow: 'var(--shadow-sm)'
-            }}>
-              {renderInstructions()}
-            </div>
+            <h4 className="mb-3">Cooking Instructions</h4>
+            {renderInstructions()}
           </div>
         )}
 
         {activeTab === 'nutrition' && (
           <div>
-            <h4 className="mb-3" style={{ color: 'var(--primary-color)' }}>Nutrition Information</h4>
-            <div style={{
-              backgroundColor: 'white',
-              borderRadius: 'var(--border-radius-md)',
-              padding: '1.5rem',
-              boxShadow: 'var(--shadow-sm)'
-            }}>
-              {nutrition ? (
-                <div>
-                  {nutrition.calories && (
-                    <div className="alert alert-info text-center mb-4" style={{
-                      backgroundColor: 'var(--secondary-color)',
-                      border: 'none',
-                      color: 'white',
-                      borderRadius: 'var(--border-radius-md)'
-                    }}>
-                      <h5 className="mb-0">
-                        <i className="fas fa-fire me-2"></i>
-                        {Math.round(nutrition.calories)} calories per serving
-                      </h5>
-                    </div>
-                  )}
-                  {renderNutrients()}
-                </div>
-              ) : (
-                <p className="text-muted">Nutrition information not available.</p>
-              )}
-            </div>
+            <h4 className="mb-3">Nutrition Information</h4>
+            {nutrition ? (
+              <div>
+                {nutrition.calories && (
+                  <div className="alert alert-info text-center mb-4">
+                    <h5 className="mb-0">
+                      <i className="fas fa-fire me-2"></i>
+                      {Math.round(nutrition.calories)} calories per serving
+                    </h5>
+                  </div>
+                )}
+                {renderNutrients()}
+              </div>
+            ) : (
+              <p className="text-muted">Nutrition information not available.</p>
+            )}
           </div>
         )}
       </div>
